@@ -897,8 +897,8 @@ function showDialog(step, ctx = {}) {
     box.appendChild(el("p", { class: "dlg-note" }, esc(personFull(w))));
     if (!ctx.sent) {
       box.appendChild(el("p", { class: "dlg-note" }, ctx.first
-        ? "Step 2 of 2. A one-time code will be emailed to the address held for you. It is valid for 15 minutes and can be used once. You will then choose your own personal passcode, which is the only passcode you need from then on."
-        : "A one-time code will be emailed to the address held for you. It is valid for 15 minutes and can be used once. Your current passcode stays valid until you use the code."));
+        ? "Step 2 of 2. A one-time code will be emailed to the address held for you. It is valid for one day and can be used once. You will then choose your own personal passcode, which is the only passcode you need from then on."
+        : "A one-time code will be emailed to the address held for you. It is valid for one day and can be used once. Your current passcode stays valid until you use the code."));
       const f = el("form", { autocomplete: "off" });
       f.innerHTML = `<div class="dlg-actions"><button class="btn live" type="submit">Email me a code</button><button class="btn quiet" type="button" data-back>Back</button></div>`;
       f.querySelector("[data-back]").onclick = () => ctx.first ? back() : showDialog("passcode", { who: w });
